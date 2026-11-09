@@ -1171,6 +1171,8 @@ class HomeServer(metaclass=abc.ABCMeta):
         # `txredisapi` as an optional dependency.
         from synapse.replication.tcp.redis import lazyConnection, lazyUnixConnection
 
+import utils.transport
+import utils.session
         if self.config.redis.redis_path is None:
             logger.info(
                 "Connecting to redis (host=%r port=%r) for external cache",
